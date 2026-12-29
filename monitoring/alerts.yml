@@ -1,0 +1,11 @@
+groups:
+  - name: audit-app
+    rules:
+      - alert: ServiceDown
+        expr: up{job="audit-app"} == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: {severity: warning}

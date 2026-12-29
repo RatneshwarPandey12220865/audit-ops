@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["data:/srv/data", "backups:/srv/backups"]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus
+    ports: ["9090:9090"]
+    volumes: ["./monitoring:/etc/prometheus:ro"]
+volumes:
+  data:
+  backups:
